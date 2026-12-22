@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#281912">
+<meta name="description" content="近看窦大夫祠的献殿与正殿。分层拆解木构，观察勾连搭、斗栱与藻井，也可以邀请同伴一起研习。">
+<meta name="referrer" content="no-referrer">
+<title>窦大夫祠 · 木构研习</title>
+<link rel="icon" href="assets/caisson.jpg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="backdrop"></div>
+<header>
+ <div class="identity"><button data-act="home" id="homeBtn" class="icon" title="返回课程" hidden><i data-i="ArrowLeft"></i></button><div id="brand">窦大夫祠</div><span class="sub">木构研习</span></div>
+ <div class="right">
+  <div id="modes"><button data-act="solo" id="solo" class="active"><i data-i="UserRound"></i>单人学习</button><button data-act="room" id="duo"><i data-i="UsersRound"></i>双人交互</button></div>
+  <button class="room" data-act="room" id="roomInfo" hidden></button><button class="soft" data-act="follow" id="follow" hidden></button><button class="primary" data-act="request" id="request" hidden></button>
+  <button class="soft" id="vr" data-act="vr" hidden title="进入沉浸式 VR"><i data-i="Glasses"></i><span>进入 VR</span></button>
+  <button class="icon" data-act="help" title="操作帮助" aria-label="操作帮助"><i data-i="CircleHelp"></i></button>
+ </div>
+</header>
+<main id="home">
+ <div id="courses" aria-label="课程目录"><div class="local" id="boot" role="status">正在准备五门研习课程…</div></div>
+ <footer><span id="progress"></span><span id="homeHint"></span><button data-act="fullscreen" class="icon" title="全屏" aria-label="全屏"><i data-i="Maximize"></i></button></footer>
+</main>
+<main id="study" hidden>
+ <nav id="subjects" aria-label="研习主题"></nav>
+ <section id="stage">
+  <div id="viewer" tabindex="0" aria-label="两殿交互模型，可拖动旋转、滚轮缩放、点选构件"></div>
+  <div id="labels" aria-hidden="true"></div>
+  <div id="readout" hidden></div>
+  <div id="loading" hidden><strong>正在载入两殿模型</strong><progress max="100" value="0"></progress></div>
+  <div id="viewBtns">
+   <button data-act="labels" class="icon active" id="pin" title="显示或隐藏构件标注"><i data-i="Waypoints"></i></button>
+   <button data-act="resetCam" class="icon" title="恢复本步视角"><i data-i="LocateFixed"></i></button>
+   <button data-act="zoomIn" class="icon" title="放大"><i data-i="ZoomIn"></i></button>
+   <button data-act="zoomOut" class="icon" title="缩小"><i data-i="ZoomOut"></i></button>
+   <button data-act="fullscreen" class="icon" title="全屏"><i data-i="Maximize"></i></button>
+  </div>
+  <div id="tip">拖动旋转　·　滚轮缩放　·　点选构件</div>
+  <div id="selection" hidden></div>
+ </section>
+ <aside>
+   <div id="tabs"><button data-tab="guide" class="active"><i data-i="BookOpen"></i>研习</button><button data-tab="parts"><i data-i="Layers"></i>构件</button><button data-tab="quiz"><i data-i="CircleCheck"></i>自测</button></div>
+   <section id="panel"></section>
+ </aside>
+ <div id="tools">
+  <button id="explode" data-act="explode" data-edit class="primary"><i data-i="Boxes"></i>分层拆解</button>
+  <div class="range"><input aria-label="拆解程度" type="range" min="0" max="100" value="0" id="spread" data-edit><output id="pct">0%</output></div>
+  <button id="roofs" data-act="roofs" data-edit class="soft"></button>
+  <button data-act="cut" data-edit class="soft" id="cut" title="沿中轴纵剖"><i data-i="ScanLine"></i>纵剖</button>
+  <button data-act="restore" data-edit class="soft" title="恢复当前课程完整模型"><i data-i="RotateCcw"></i>复原</button>
+ </div>
+</main>
+<div id="approval" hidden><span>对方请求接手操作</span><button class="soft" data-act="decline">拒绝</button><button class="primary" data-act="accept">同意交接</button></div>
+<dialog id="dialog"><button class="icon close" data-act="close" title="关闭"><i data-i="X"></i></button><div id="dialogBody"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="vendor/glyphs.js"></script>
+<script src="lesson.js"></script>
+<script src="sync.js"></script>
+<script>
+setTimeout(()=>{const s=document.getElementById('boot');if(s)s.innerHTML='课程载入较慢，请检查网络。<button class="soft" onclick="location.reload()">刷新重试</button>'},14000)
+</script>
+<script type="module" src="main.js"></script>
+</body>
+</html>
