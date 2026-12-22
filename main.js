@@ -308,7 +308,10 @@ async function act(a){
   if(a==='reload')return location.reload()
   if(a==='labels'){pins=!pins;show('labels',pins);toggle($('pin'),pins);return}
   if(a==='close')return $('dialog').close()
-  if(a==='room')return roomDialog()
+  if(a==='room'){
+   location.assign('https://douci-mugou.yokoworldpeace.chatgpt.site/#duo'+(state.l>=0?'-'+state.l:''))
+   return
+  }
   if(a==='help')return helpDialog()
   if(a==='photo')return dialog('<img alt="'+photos[state.l]+'" src="'+sourcePic(state.l)+'"><p>'+photos[state.l]+'</p>','photoView')
   if(a==='fullscreen')return await(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen())
@@ -508,9 +511,11 @@ pair.onStatus=s=>{
 }
 pair.onNotice=notice
 home();shell();controls()
-if(inviteCode())roomDialog()
-else pair.resume()
-window.addEventListener('hashchange',()=>{if(inviteCode()&&!status().room)roomDialog()})
+function openInvitation(){
+ if(inviteCode())location.replace('https://douci-mugou.yokoworldpeace.chatgpt.site/#room='+inviteCode())
+}
+openInvitation()
+window.addEventListener('hashchange',openInvitation)
 prepare().catch(()=>{})
 
 
