@@ -17,7 +17,7 @@
  <div class="right">
   <div id="modes"><button data-act="solo" id="solo" class="active"><i data-i="UserRound"></i>单人学习</button><button data-act="room" id="duo"><i data-i="UsersRound"></i>双人交互</button></div>
   <button class="room" data-act="room" id="roomInfo" hidden></button><button class="soft" data-act="follow" id="follow" hidden></button><button class="primary" data-act="request" id="request" hidden></button>
-  <button class="soft" id="vr" data-act="vr" hidden title="进入沉浸式 VR"><i data-i="Glasses"></i><span>进入 VR</span></button>
+  <button class="soft" id="vr" data-act="vr" hidden aria-label="进入 VR" title="进入沉浸式 VR"><i data-i="Glasses"></i><span>进入 VR</span></button>
   <button class="icon" data-act="help" title="操作帮助" aria-label="操作帮助"><i data-i="CircleHelp"></i></button>
  </div>
 </header>
@@ -43,9 +43,10 @@
   <div id="selection" hidden></div>
  </section>
  <aside>
-   <div id="tabs"><button data-tab="guide" class="active"><i data-i="BookOpen"></i>研习</button><button data-tab="parts"><i data-i="Layers"></i>构件</button><button data-tab="quiz"><i data-i="CircleCheck"></i>自测</button></div>
+   <div id="tabs"><button data-tab="guide" class="active"><i data-i="BookOpen"></i>研习</button><button data-tab="parts"><i data-i="Layers"></i>构件</button><button data-tab="work"><i data-i="Crosshair"></i>实操</button><button data-tab="quiz"><i data-i="CircleCheck"></i>自测</button></div>
    <section id="panel"></section>
  </aside>
+ <div id="practiceTools" hidden></div>
  <div id="tools">
   <button id="explode" data-act="explode" data-edit class="primary"><i data-i="Boxes"></i>分层拆解</button>
   <div class="range"><input aria-label="拆解程度" type="range" min="0" max="100" value="0" id="spread" data-edit><output id="pct">0%</output></div>
@@ -58,6 +59,7 @@
 <dialog id="dialog"><button class="icon close" data-act="close" title="关闭"><i data-i="X"></i></button><div id="dialogBody"></div></dialog>
 <div id="toast" role="status" hidden></div>
 <script src="vendor/glyphs.js"></script>
+<script src="room-code.js"></script>
 <script src="lesson.js"></script>
 <script src="sync.js"></script>
 <script>

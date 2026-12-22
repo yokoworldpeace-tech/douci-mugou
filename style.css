@@ -244,4 +244,61 @@ body{--h:58px}.open{--h:46px!important}#study{grid-template-rows:36px minmax(0,1
  #subjects button{border-inline:0}
  .open .right button{padding:4px 3px}
 }
+/* Hands-on studio */
+#tabs button{gap:.38em;font-size:clamp(14px,1vw,17px);padding:.8em .1em}
+#tabs svg{width:1.15em;height:1.15em}
+#practiceTools{grid-area:tools;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:center;background:#271c17;padding:16px 8px;gap:10px}
+#practiceTools button{min-width:7.4em}
+.exerciseModes{display:flex;gap:3px;padding:4px;background:#1f1511;border:1px solid var(--line);border-radius:4px;margin:0 0 18px}
+.exerciseModes button{flex:1;padding:.53em .1em;gap:.4em;font-size:14px}
+.exerciseModes button.active{background:#e1bd8e;color:#352519}
+.exerciseModes.shortcuts{margin:14px 0 0;background:transparent;padding:0;gap:8px;border:0}
+.shortcuts button{border:1px solid var(--line);color:var(--warm)}
+#panel .picked{background:#d99d5811;padding:11px 14px;margin:10px 0 18px;border-left:2px solid #e0ad6d}
+#panel .picked strong{font:17px/1.4 var(--serif);color:#f4d7a9}
+#panel .picked p,#panel .result{font-size:15px;line-height:1.7}
+#panel .result{color:#d0bfa9;margin:10px 0 14px}
+#panel .correct{color:#bedaac}
+#panel .retry{color:#ffc090}
+.layersList{margin:14px 0}
+.layerRow{display:flex;width:100%;padding:8px 10px;font-size:15px;border:1px solid transparent;border-bottom-color:var(--line);justify-content:start}
+.layerRow em{font:normal 15px Georgia;color:#e0ae76;width:20px;text-align:left}
+.layerRow small,.layerRow i{margin-left:auto}
+.layerRow.current{background:#85412754;border-color:#b67e4f;color:#ffddab}
+.layerRow.removed{color:#b2a28f}
+.devices{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
+.devices span{border:1px solid var(--line);padding:4px 10px;font-size:14px;color:var(--warm)}
+#inviteQR svg{display:block;width:min(166px,32vh);height:auto;margin:15px auto}
+#address{user-select:text;white-space:pre-line}
+#approval{z-index:16}
+@media(max-width:970px){
+ #tabs button{font-size:14px}
+ #tabs i{display:none}
+ .exerciseModes button{font-size:13px}
+ #practiceTools{gap:6px;padding:9px 5px}
+ #practiceTools button{font-size:14px;min-width:0;padding:8px}
+}
+@media(max-width:700px){
+ #practiceTools button{font-size:13px;padding:7px 10px}
+ #practiceTools i{display:none}
+ #tabs button{padding:6px 0}
+ .exerciseModes{margin-bottom:9px}
+ .layerRow{padding:7px}
+ #panel .answer{margin:7px 0;padding:9px}
+ #panel h3{font-size:18px;margin:6px 0 8px}
+ #progress{font-size:12px;letter-spacing:0}
+ #subjects button{padding-inline:1px;border-inline:0}
+}
+@media(max-width:470px){
+ #subjects{overflow-x:visible}
+ #subjects button{font-size:clamp(12px,3.9vw,16px);letter-spacing:0}
+ #approval{width:96vw;gap:3px;flex-wrap:wrap}
+ #approval button{padding-inline:6px}
+}
+@media(max-width:340px){
+ #subjects button{font-size:12px}
+ #homeHint{letter-spacing:0;font-size:12px}
+ #viewBtns button{padding:5px}
+ #practiceTools button{padding:6px}
+}
 

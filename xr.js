@@ -66,22 +66,41 @@ function makeBoard(){
   box(0,0,W,H,bg)
   box(9,9,W-18,H-18,null,'#c59465',3);box(20,20,W-40,H-40,null,'#866043')
   label('窦大夫祠',52,76,44,gold,'left',serif)
-  const status=s.role==='solo'?'单人研习':(s.role==='host'?'操作方':'观察方')+'  ·  '+s.room+'  ·  '+(s.connected===false?'重连中':s.online?'双人在线':'等待同伴')
+  const status=s.role==='solo'?'单人研习':(s.role==='host'?'操作方':'观察方')+'  ·  '+s.room+'  ·  '+(s.connected===false?'重连中':s.online?(s.peerDevice==='vr'?'双 VR 在线':'同伴在线'):'等待同伴')
   label(status,270,76,30,cream,'left',sans,514)
   button('exit','退出 VR',820,40,208,74,true,false,32)
   box(52,136,976,2,'#836046')
   label(s.title,52,199,61,cream,'left',serif,625)
   button('cycle','切换课程',752,160,276,82,edit,false,36)
-  if(s.quiz){
+  if(s.activity){
+   const a=s.activity,find=a.kind==='find'
+   row(273,84,[['find','构件辨认',edit,find],['assemble','逐层拆装',edit,!find],['guide','返回讲解',edit]])
+   if(find){
+    label('第 '+(a.index+1)+' / 2 题　·　用扳机点选模型或答案',52,403,31,gold)
+    lines(a.question,52,462,37,976,47,2)
+    a.options.forEach((o,i)=>button('guess'+i,'ABC'[i]+'　'+o.name,52,548+95*i,976,80,edit&&!a.right,o.name===a.choice,33))
+    lines((a.right?'找对了！':'')+a.text,52,862,30,976,37,3,a.right?'#c3e4af':muted)
+    row(969,77,[['hint',a.hint?'收起提示':'看提示',edit&&!a.right],['resetCam','原视角',canLook],['advance',a.index?'完成练习':'下一题',edit&&a.right,a.right]])
+   }else{
+    label(a.name,52,427,47,gold,'left',serif,606)
+    label('已拆 '+a.index+' / 7 层',1020,427,34,cream,'right',sans,342)
+    for(let k=0;k<8;k++)box(52+123*k,479,111,8,k===a.index?gold:k<a.index?'#855032':'#514032')
+    lines(a.text,52,539,36,976,47,3)
+    row(683,86,[['replaceLayer','装回一层',edit&&a.index>0],['peel',a.index===7?'全部装回':'拆下一层',edit,true]])
+    label(s.selected||'扳机点选构件，可查看说明。',52,817,33,gold)
+    lines(s.description||'按照观察需要分层，不能据此推断施工顺序。',52,867,30,976,38,2,muted)
+    row(969,77,[['resetCam','原视角',canLook],['center','面板归位']])
+   }
+  }else if(s.quiz){
    const q=s.quiz,done=q.choice>=0
    lines(q.q,52,297,38,976,51,2,gold)
    q.options.forEach((text,i)=>{
     const correct=i===q.answer,chosen=i===q.choice
-    const suffix=done?(correct?'对':chosen?'错':''):''
+    const suffix=chosen?(correct?'对':'错'):''
     const id='answer'+i,y=390+i*112
     const enabled=edit&&q.choice!==q.answer
     const hot=enabled&&hover.includes(id)
-    box(52,y,976,98,done&&correct?'#305b44':done&&chosen?'#743721':hot?'#844425':'#473125',hot?cream:gold,hot?5:2)
+    box(52,y,976,98,chosen&&correct?'#305b44':chosen?'#743721':hot?'#844425':'#473125',hot?cream:gold,hot?5:2)
     label('ABC'[i],75,y+49,35,gold)
     if(suffix)label(suffix,112,y+49,29,gold)
     ctx.font='500 32px '+sans
@@ -89,23 +108,23 @@ function makeBoard(){
     lines(text,160,y+(single?49:30),32,839,38,2)
     buttons.push({id,x:52,y,w:976,h:98,enabled})
    })
-   lines(done?q.explain:edit?'选择一项，核对刚观察到的结构。':'跟随操作方一起核对答案。',52,763,33,976,45,4,muted)
+   lines(q.choice===q.answer?q.explain:done?'再想一想，也可以回到模型观察。':edit?'选择一项，核对刚观察到的结构。':'跟随操作方一起核对答案。',52,763,33,976,45,4,muted)
    row(937,80,[['guide','返回讲解',edit,true],['center','面板归位']])
   }else{
    label('第 '+(s.step+1)+' / 3 步   '+s.stepLabel,52,294,38,gold,'left',sans,750)
    for(let i=0;i<3;i++)box(820+72*i,291,64,6,i<=s.step?gold:'#775240')
-   lines(s.text,52,357,35,976,47,5)
-   row(593,83,[['prev','上一步',edit&&s.step>0],['next','下一步',edit&&s.step<2,s.step<2],['quiz','随堂测验',edit,s.step===2]])
+   lines(s.description&&!s.only?s.description:s.text,52,357,35,976,47,5)
+   row(593,83,[['prev','上一步',edit&&s.step>0],['next','下一步',edit&&s.step<2,s.step<2],['find','实操练习',edit,s.step===2],['quiz','随堂测验',edit]])
    label(s.selected?'选中  ·  '+s.selected:'分解程度  ·  '+s.amount+'%',52,728,33,gold,'left',sans,976)
-   row(776,78,[['explode',s.amount?'合拢':'分解',edit,!!s.amount],['roofs',s.roofHidden?'合盖':'揭盖',edit,s.roofHidden],['cut',s.cut?'取消剖切':'纵剖',edit,s.cut],['restore','复原',edit]])
+   row(776,78,[['explode',s.amount?'合拢':s.split?'拆解单朵':'分层拆解',edit,!!s.amount],['roofs',s.roofHidden?'合盖':'揭盖',edit,s.roofHidden],['cut',s.cut?'取消剖切':'纵剖',edit,s.cut],['restore','复原',edit]])
    row(872,78,[['isolate',s.only?'返回整体':'单独看',edit&&!!s.selected,s.only],['deselect','取消选中',edit&&!!s.selected],['resetCam','原视角',canLook],['center','面板归位']])
    row(968,78,[['turnL','左转',canLook],['turnR','右转',canLook],['near','放大',canLook],['far','缩小',canLook]])
   }
   box(52,1069,976,2,'#7c5a40')
   if(observer){
-   row(1094,84,[['follow',s.follow?'解除跟随':'跟随视角',true,s.follow],['request',s.pending?'已申请，等待回应':'请求操作权',!s.pending&&s.online,true]])
+   row(1094,84,[['follow',s.follow?'解除跟随':'跟随视角',true,s.follow],['request',s.pending?'已申请，等待回应':'请求操作权',!s.pending&&s.online&&s.connected!==false,true]])
   }else if(s.pending){
-   row(1094,84,[['accept','同意交接',s.online,true],['decline','拒绝请求']])
+   row(1094,84,[['accept','同意交接',edit&&s.online,true],['decline','拒绝请求',edit]])
   }else{
    label('扳机点选  ·  按住侧握键转动模型',52,1117,32,gold)
    label('左摇杆上下缩放  ·  右摇杆旋转',52,1163,32,muted)
@@ -258,7 +277,7 @@ export function makeVR({renderer,root,scene,orbit,c,zoom,rotate,pick,api,resize}
  function align(){
   const pose=xr.getCamera()
   anchor.position.copy(pose.position)
-  if(pose.cameras?.length===2)anchor.position.lerp(pose.cameras[1].position,.5)
+  if(pose.cameras?.length===2)anchor.position.copy(pose.cameras[0].position).lerp(pose.cameras[1].position,.5)
   temp.set(0,0,-1).applyQuaternion(pose.quaternion)
   anchor.quaternion.setFromAxisAngle(up,Math.atan2(-temp.x,-temp.z))
   anchor.updateMatrixWorld(true);area.align(anchor.matrixWorld)
@@ -286,6 +305,7 @@ export function makeVR({renderer,root,scene,orbit,c,zoom,rotate,pick,api,resize}
   scene.background=new T.Color(0x211715)
   renderer.localClippingEnabled=true
   scene.add(anchor,...controllers.map(h=>h.controller))
+  api.device?.(true)
   recenter=true;exiting=false;windowed=false
  }
  function stop(){
@@ -297,6 +317,7 @@ export function makeVR({renderer,root,scene,orbit,c,zoom,rotate,pick,api,resize}
   scene.background=saved.bg
   area.restore();renderer.localClippingEnabled=saved.clip
   saved=null;exiting=false;windowed=false
+  api.device?.(false)
   resize()
  }
  xr.addEventListener('sessionstart',start)
